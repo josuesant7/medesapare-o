@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo de Efeito Translate</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Como se defender de uma mulher sendo negro?</h1>
+        <button id="translateButton">esquivo esquivo</button>
+    </div>
+
+    <script>
+        const button = document.getElementById('translateButton');
+
+        // Lista de textos
+        const textos = [
+            "esquivo, esquivo",
+            "leo tus derechos",
+            "no tenes, sos mujer",
+            "veo los mios",
+            "peor soy negro",
+            "me desapareço"
+        ];
+
+        let index = 0;
+
+        button.addEventListener('click', function () {
+            index++; // passa para o próximo texto
+
+            if (index < textos.length - 1) {
+                // Aplica o translate nos cliques intermediários
+                button.classList.toggle('translate');
+                button.textContent = textos[index];
+            } else if (index === textos.length - 1) {
+                // Último texto: remove translate e faz fade out
+                button.classList.remove('translate');
+                button.textContent = textos[index];
+                button.style.transition = "opacity 1s";
+                button.style.opacity = 0;
+                setTimeout(() => {
+                    button.style.display = "none";
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
